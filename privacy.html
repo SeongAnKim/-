@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 | 딸깍계산</title>
+<meta name="description" content="딸깍계산의 개인정보 수집·이용, 쿠키 및 광고, 제휴 링크에 관한 방침입니다."><link rel="canonical" href="https://ddalkcalc.com/privacy.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5FA; --card:#fff; --ink:#16233A; --sub:#5B6B82; --line:#DDE4EF;
+  --blue:#2457E6; --tape:#FFC93C; --ok:#0E9F6E;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6;padding-bottom:92px}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px}
+header h1{font-size:30px;font-weight:900;line-height:1.25;margin:8px 0 8px;letter-spacing:-.03em}
+header h1 span{background:linear-gradient(transparent 58%,var(--tape) 58%)}
+header p{margin:0;color:var(--sub);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+h2{font-size:18px;margin:0 0 12px;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-bottom:4px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.full{grid-column:1/-1}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row:last-child{border:0}
+.row b{font-variant-numeric:tabular-nums}
+.big{font-size:34px;font-weight:900;letter-spacing:-.03em;color:var(--blue);font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--sub);margin:8px 0 0}
+.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--blue)}
+.item .nm{flex:1;min-width:0}
+.item .nm strong{display:block;font-size:15px}
+.item .nm small{color:var(--sub);font-size:12.5px}
+.buy{flex:none;font-size:13px;font-weight:700;text-decoration:none;color:#111;background:var(--tape);padding:8px 12px;border-radius:8px}
+.cat{font-size:13px;font-weight:700;color:var(--blue);margin:16px 0 0}
+.ad{margin:16px 0;min-height:100px;border:1px dashed #B8C3D6;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#8A98AF;font-size:12px;background:repeating-linear-gradient(45deg,#f7f9fc,#f7f9fc 8px,#f2f5fa 8px,#f2f5fa 16px)}
+.ad ins{display:block;width:100%}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar div{max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.bar span{font-size:13px;opacity:.8}
+.bar strong{font-size:22px;color:var(--tape);font-variant-numeric:tabular-nums}
+footer{font-size:12px;color:var(--sub);padding:8px 0 24px}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.tabs button{flex:none;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{display:none}.panel.on{display:block}
+.share{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.share button{font:inherit;font-size:13px;font-weight:700;padding:11px 4px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.share .k{background:#FEE500;border-color:#FEE500}.share .i{background:var(--blue);border-color:var(--blue);color:#fff}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+.tabs a{flex:none;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);text-decoration:none}.tabs a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.prose h1{font-size:28px;font-weight:900;letter-spacing:-.03em;margin:8px 0 4px}.prose h2{font-size:17px;margin:22px 0 6px}.prose p,.prose li{font-size:15px;margin:0 0 8px}.prose ul{padding-left:20px;margin:0 0 8px}.prose .d{color:var(--sub);font-size:13px}.back{display:inline-block;margin:8px 0;font-size:14px;font-weight:700;color:var(--blue);text-decoration:none}footer a{color:var(--sub)}
+body{padding-bottom:24px}</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1780930532637794"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap prose">
+  <a class="back" href="index.html">← 딸깍계산 계산기로 돌아가기</a>
+  <section class="card">
+
+    <h1>개인정보처리방침</h1>
+    <p class="d">시행일: 2026년 12월 1일</p>
+    <p>딸깍계산(이하 "사이트", ddalkcalc.com)은 이용자의 개인정보를 소중히 다루며, 아래와 같이 처리 방침을 안내합니다.</p>
+    <h2>1. 수집하는 개인정보</h2>
+    <p>사이트는 회원가입과 로그인이 없으며, 이름·연락처·이메일 등 개인정보를 직접 수집하지 않습니다. 계산기에 입력한 숫자는 이용자의 브라우저 안에서만 처리되고 서버로 전송되거나 저장되지 않습니다. 다만 문의하기를 통해 이메일을 보내시면 답변을 위해 이메일 주소와 문의 내용을 확인하며, 답변 완료 후 지체 없이 삭제합니다.</p>
+    <h2>2. 자동으로 수집되는 정보</h2>
+    <p>사이트를 제공하는 호스팅 서비스(GitHub Pages)는 서비스 운영과 보안을 위해 접속 IP 주소, 접속 시간, 브라우저 정보 등 접속 기록을 처리할 수 있습니다. 이는 호스팅 사업자의 방침에 따릅니다.</p>
+    <h2>3. 쿠키 및 광고</h2>
+    <ul>
+      <li>사이트는 구글 애드센스를 통해 광고를 게재할 수 있습니다. 구글을 포함한 제3자 광고 사업자는 쿠키를 사용해 이용자의 이전 방문 기록을 바탕으로 맞춤 광고를 제공할 수 있습니다.</li>
+      <li>이용자는 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">구글 광고 설정</a>에서 맞춤 광고를 끌 수 있고, 브라우저 설정에서 쿠키를 차단하거나 삭제할 수 있습니다. 쿠키를 차단해도 계산기 이용에는 지장이 없습니다.</li>
+      <li>광고 사업자가 쿠키를 사용하는 방식은 <a href="https://policies.google.com/technologies/ads?hl=ko" target="_blank" rel="noopener">구글의 광고 관련 정책</a>에서 확인할 수 있습니다.</li>
+    </ul>
+    <h2>4. 제휴 마케팅 안내</h2>
+    <p>사이트의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이를 통해 구매가 이루어지면 일정액의 수수료를 제공받을 수 있습니다. 이용자가 지불하는 가격에는 영향이 없으며, 쿠팡 사이트에서의 개인정보 처리는 쿠팡의 방침을 따릅니다.</p>
+    <h2>5. 개인정보의 제3자 제공</h2>
+    <p>사이트는 이용자의 개인정보를 제3자에게 판매하거나 제공하지 않습니다. 법령에 따라 요구되는 경우는 예외로 합니다.</p>
+    <h2>6. 이용자의 권리</h2>
+    <p>문의를 통해 제공하신 정보에 대해 열람, 정정, 삭제를 요청하실 수 있으며, 요청 시 지체 없이 처리합니다.</p>
+    <h2>7. 문의처</h2>
+    <p>개인정보 관련 문의는 <a href="mailto:polarbears.ksa@gmail.com">polarbears.ksa@gmail.com</a> 또는 <a href="contact.html">문의하기</a> 페이지로 연락해 주세요.</p>
+    <h2>8. 방침의 변경</h2>
+    <p>이 방침은 법령이나 서비스 변경에 따라 바뀔 수 있으며, 변경 시 이 페이지에 시행일과 함께 공지합니다.</p>
+  </section>
+  <footer><a href="about.html">사이트 소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="contact.html">문의하기</a></footer>
+</div>
+</body>
+</html>
