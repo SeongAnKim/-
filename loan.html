@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 
-<!-- 카카오 공유를 쓰려면: <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js"></script> -->
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous" defer></script>
 
 <style>
 :root{
@@ -272,7 +272,7 @@ function calc(){
 calc();
 
 /* ===== 추가 계산기 + 공유 ===== */
-const KAKAO_KEY=""; /* ③ 카카오 JavaScript 키를 넣으면 카톡 공유가 활성화돼요 (미입력 시 기본 공유창 사용) */
+const KAKAO_KEY="f4a54442969c72c348b3e1f21ecc2256"; /* ③ 카카오 개발자 콘솔 > 앱 키 > JavaScript 키를 따옴표 안에 넣으세요 (플랫폼 > Web 에 https://ddalkcalc.com 등록 필요) */
 const SUM={};let TAB="loan";document.querySelector(".bar").style.display=TAB==="jachwi"?"":"none";
 const v=id=>Math.max(0,parseFloat($(id).value)||0);
 const won=n=>Math.round(n).toLocaleString("ko-KR")+"원";
@@ -356,9 +356,12 @@ $("sh-native").onclick=native;$("sh-copy").onclick=copy;$("sh-img").onclick=shar
 $("sh-x").onclick=()=>window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(shareText())+"&url="+encodeURIComponent(URLNOW()),"_blank","noopener");
 $("sh-fb").onclick=()=>window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(URLNOW()),"_blank","noopener");
 $("sh-kakao").onclick=()=>{
-  if(KAKAO_KEY&&window.Kakao){if(!Kakao.isInitialized())Kakao.init(KAKAO_KEY);
-    Kakao.Share.sendDefault({objectType:"text",text:shareText(),link:{mobileWebUrl:URLNOW(),webUrl:URLNOW()}})}
-  else native();
+  if(KAKAO_KEY&&window.Kakao){
+    try{if(!Kakao.isInitialized())Kakao.init(KAKAO_KEY);
+      Kakao.Share.sendDefault({objectType:"text",text:shareText().slice(0,200),link:{mobileWebUrl:URLNOW(),webUrl:URLNOW()},buttonTitle:"나도 계산해보기"});return}
+    catch(e){console.warn("Kakao share failed",e)}
+  }
+  native();
 };
 
 /* ===== 탭별 쿠팡 추천 ===== */
