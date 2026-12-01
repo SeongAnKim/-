@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 
-<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous" defer></script>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.1/kakao.min.js" integrity="sha384-OL+ylM/iuPLtW5U3XcvLSGhE8JzReKDank5InqlHGWPhb4140/yrBw0bg0y7+C9J" crossorigin="anonymous" defer></script>
 
 <style>
 :root{
@@ -358,7 +358,7 @@ $("sh-fb").onclick=()=>window.open("https://www.facebook.com/sharer/sharer.php?u
 $("sh-kakao").onclick=()=>{
   if(KAKAO_KEY&&window.Kakao){
     try{if(!Kakao.isInitialized())Kakao.init(KAKAO_KEY);
-      Kakao.Share.sendDefault({objectType:"text",text:shareText().slice(0,200),link:{mobileWebUrl:URLNOW(),webUrl:URLNOW()},buttonTitle:"나도 계산해보기"});return}
+      const s=getSum(),u=URLNOW();Kakao.Share.sendDefault({objectType:"feed",content:{title:(s.title+": "+s.main).slice(0,200),description:s.rows.slice(0,3).map(r=>r[0]+" "+r[1]).join(" · ").slice(0,200),imageUrl:"https://ddalkcalc.com/img/share-"+TAB+".png",imageWidth:1200,imageHeight:600,link:{mobileWebUrl:u,webUrl:u}},buttons:[{title:"나도 계산해보기",link:{mobileWebUrl:u,webUrl:u}}]});return}
     catch(e){console.warn("Kakao share failed",e)}
   }
   native();
