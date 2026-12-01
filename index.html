@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자취 시작 비용 계산기 | 보증금·중개수수료·필수템 총정리</title>
+<meta name="description" content="자취 처음 시작할 때 보증금, 중개수수료, 이사비, 가전·생필품까지 총 얼마 필요한지 1분 만에 계산하세요. 필수템 체크리스트 포함."><link rel="canonical" href="https://ddalkcalc.com/index.html">
+<meta property="og:title" content="자취 시작 비용 계산기 | 보증금·중개수수료·필수템 총정리"><meta property="og:description" content="자취 처음 시작할 때 보증금, 중개수수료, 이사비, 가전·생필품까지 총 얼마 필요한지 1분 만에 계산하세요. 필수템 체크리스트 포함."><meta property="og:url" content="https://ddalkcalc.com/index.html"><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<!-- 카카오 공유를 쓰려면: <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js"></script> -->
+<!-- ① 애드센스 승인 후 아래 주석을 풀고 ca-pub-XXXXXXXXXXXXXXXX 를 본인 ID로 교체 -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+<style>
+:root{
+  --bg:#F2F5FA; --card:#fff; --ink:#16233A; --sub:#5B6B82; --line:#DDE4EF;
+  --blue:#2457E6; --tape:#FFC93C; --ok:#0E9F6E;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6;padding-bottom:92px}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px}
+header h1{font-size:30px;font-weight:900;line-height:1.25;margin:8px 0 8px;letter-spacing:-.03em}
+header h1 span{background:linear-gradient(transparent 58%,var(--tape) 58%)}
+header p{margin:0;color:var(--sub);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+h2{font-size:18px;margin:0 0 12px;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;font-weight:500;color:var(--sub);margin-bottom:4px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.full{grid-column:1/-1}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row:last-child{border:0}
+.row b{font-variant-numeric:tabular-nums}
+.big{font-size:34px;font-weight:900;letter-spacing:-.03em;color:var(--blue);font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--sub);margin:8px 0 0}
+.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--blue)}
+.item .nm{flex:1;min-width:0}
+.item .nm strong{display:block;font-size:15px}
+.item .nm small{color:var(--sub);font-size:12.5px}
+.buy{flex:none;font-size:13px;font-weight:700;text-decoration:none;color:#111;background:var(--tape);padding:8px 12px;border-radius:8px}
+.cat{font-size:13px;font-weight:700;color:var(--blue);margin:16px 0 0}
+.ad{margin:16px 0;min-height:100px;border:1px dashed #B8C3D6;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#8A98AF;font-size:12px;background:repeating-linear-gradient(45deg,#f7f9fc,#f7f9fc 8px,#f2f5fa 8px,#f2f5fa 16px)}
+.ad ins{display:block;width:100%}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.bar div{max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.bar span{font-size:13px;opacity:.8}
+.bar strong{font-size:22px;color:var(--tape);font-variant-numeric:tabular-nums}
+footer{font-size:12px;color:var(--sub);padding:8px 0 24px}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.tabs button{flex:none;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{display:none}.panel.on{display:block}
+.share{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.share button{font:inherit;font-size:13px;font-weight:700;padding:11px 4px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.share .k{background:#FEE500;border-color:#FEE500}.share .i{background:var(--blue);border-color:var(--blue);color:#fff}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+.tabs a{flex:none;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--sub);text-decoration:none}.tabs a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>자취 시작,<br><span>총 얼마 필요할까?</span></h1>
+    <p>보증금부터 중개수수료, 이사비, 필수템까지 한 번에 계산해요.</p>
+  </header>
+
+  <!-- 광고 슬롯 1: 상단 -->
+  <div class="ad" id="ad1">
+    광고 영역
+    <!-- <ins class="adsbygoogle" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script> -->
+  </div>
+
+
+  <nav class="tabs" id="tabs" aria-label="계산기 선택"><a href="index.html" class="on">자취 비용</a><a href="salary.html">월급 실수령액</a><a href="parttime.html">알바 급여</a><a href="dutch.html">더치페이</a><a href="loan.html">대출 이자</a></nav>
+  <div class="panel on" id="p-jachwi">
+  <section class="card">
+    <h2>방 정보 입력 (단위: 만원)</h2>
+    <div class="grid">
+      <div class="full"><label for="type">계약 형태</label>
+        <select id="type"><option value="wolse">월세</option><option value="jeonse">전세</option></select></div>
+      <div><label for="dep">보증금</label><input id="dep" type="number" inputmode="numeric" value="1000" min="0"></div>
+      <div id="rentBox"><label for="rent">월세</label><input id="rent" type="number" inputmode="numeric" value="55" min="0"></div>
+      <div><label for="mgmt">관리비(월)</label><input id="mgmt" type="number" inputmode="numeric" value="7" min="0"></div>
+      <div><label for="move">이사비</label><input id="move" type="number" inputmode="numeric" value="30" min="0"></div>
+      <div><label for="loan">보증금 대출액</label><input id="loan" type="number" inputmode="numeric" value="0" min="0"></div>
+      <div><label for="rate">대출 연이자(%)</label><input id="rate" type="number" inputmode="decimal" value="4.0" step="0.1" min="0"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2>계산 결과</h2>
+    <div class="row"><span>보증금</span><b id="rDep"></b></div>
+    <div class="row"><span>중개수수료(상한 기준 추정)</span><b id="rFee"></b></div>
+    <div class="row"><span>이사비</span><b id="rMove"></b></div>
+    <div class="row"><span>선택한 필수템</span><b id="rItems"></b></div>
+    <div class="row"><span>대출 받으면 실제 필요한 현금</span><b id="rCash"></b></div>
+    <p style="margin:14px 0 0;font-size:13px;color:var(--sub)">월 고정비 (월세+관리비+대출이자+통신·공과금 약 10만원)</p>
+    <div class="big" id="rMonthly"></div>
+    <p class="note">중개수수료는 법정 상한 요율로 추정한 값이며 실제는 협의로 더 낮을 수 있어요. 대출 이자는 원금 상환 없이 이자만 계산했어요.</p>
+  </section>
+
+  <!-- 광고 슬롯 2: 결과 아래 -->
+  <div class="ad" id="ad2">
+    광고 영역
+    <!-- <ins class="adsbygoogle" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="2222222222" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script> -->
+  </div>
+
+  <section class="card">
+    <h2>자취 필수템 체크리스트</h2>
+    <p class="note" style="margin:0 0 4px">체크하면 필요 자금에 자동으로 더해져요. 가격은 평균 예상가(만원)입니다.</p>
+    <div id="list"></div>
+  </section>
+
+  
+  <section class="card guide"><h2>자취 시작 비용, 이렇게 잡으세요</h2><p style="margin:0 0 10px;font-size:15px">원룸 자취를 시작할 때 드는 돈은 크게 보증금, 중개수수료, 이사비, 가전·생필품 네 가지예요. 월세 계약이라면 보증금 1,000만원 안팎에 중개수수료 수십만원, 이사비 20~40만원을 먼저 준비하고, 가전과 생필품은 풀옵션 여부에 따라 50만원에서 300만원까지 차이가 나요.</p><p style="margin:0 0 10px;font-size:15px">처음부터 전부 새로 사기보다 풀옵션 매물, 중고 거래, 필수템 우선 구매를 섞으면 초기 비용을 크게 줄일 수 있어요. 체크리스트에서 이미 있는 항목은 빼고 계산해 보세요.</p><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;font-size:15px">중개수수료는 꼭 상한까지 내야 하나요?</summary><p style="margin:6px 0 0;font-size:14px;color:var(--sub)">아니에요. 법정 상한은 말 그대로 넘지 못하는 한도라서, 중개사와 협의하면 더 낮출 수 있어요.</p></details><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;font-size:15px">보증금 대출은 얼마까지 받을 수 있나요?</summary><p style="margin:6px 0 0;font-size:14px;color:var(--sub)">상품과 소득, 신용에 따라 달라요. 은행이나 주택도시기금 등에서 조건을 직접 확인하세요.</p></details><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;font-size:15px">월 고정비에 뭐가 들어가나요?</summary><p style="margin:6px 0 0;font-size:14px;color:var(--sub)">월세, 관리비, 대출 이자에 통신·전기·가스 등 공과금을 약 10만원으로 잡아 더했어요.</p></details></section>
+  </div>
+
+  <div class="panel" id="p-sal"><section class="card"><h2>월급 실수령액 (추정)</h2><div class="grid">
+  <div><label for="s_m">월 세전 급여(만원)</label><input id="s_m" type="number" inputmode="decimal" value="300" min="0" ></div><div><label for="s_f">비과세 식대(만원)</label><input id="s_f" type="number" inputmode="decimal" value="20" min="0" ></div></div>
+  <div id="o_sal" style="margin-top:12px"></div><p class="note">4대보험·간이세율 기준 추정치예요. 부양가족·세액공제에 따라 실제와 다를 수 있고, 요율은 매년 바뀌니 급여명세서로 꼭 확인하세요.</p></section>
+  <section class="card guide"><h2>월급 실수령액, 왜 세전보다 적을까요?</h2><p style="margin:0 0 10px;font-size:15px">세전 월급에서 국민연금, 건강보험, 장기요양보험, 고용보험의 4대보험과 소득세, 지방소득세가 빠져나가요. 월 300만원이면 보통 10~15% 정도가 공제돼요. 비과세 식대(월 20만원까지)는 4대보험과 소득세 계산에서 빠지니 입력칸에 꼭 넣어보세요.</p><p style="margin:0 0 10px;font-size:15px">연봉 협상이나 이직 오퍼를 비교할 때는 세전 연봉이 아니라 실수령액 기준으로 보는 게 정확해요.</p><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;font-size:15px">실수령액이 급여명세서와 다른 이유는요?</summary><p style="margin:6px 0 0;font-size:14px;color:var(--sub)">부양가족 공제, 자녀 세액공제, 회사별 수당과 비과세 항목이 달라서 차이가 나요. 이 계산기는 본인 1인 기준 추정값이에요.</p></details><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;font-size:15px">연봉 3,600만원이면 실수령이 얼마인가요?</summary><p style="margin:6px 0 0;font-size:14px;color:var(--sub)">월 300만원 기준으로 입력하면 돼요. 상여금이 있으면 연봉을 12로 나눈 값이 아니라 월 고정 급여만 넣으세요.</p></details></section>
+  <div class="ad">광고 영역<!-- <ins class="adsbygoogle" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="5555555555" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script> --></div>
+  <section class="card"><h2>이럴 때 많이 찾아요</h2><div id="pk-sal"></div><p class="note">쿠팡 파트너스 활동의 일환으로 수수료를 제공받을 수 있어요.</p></section>
+  </div>
+
+  <div class="panel" id="p-pt"><section class="card"><h2>알바 급여 · 주휴수당</h2><div class="grid">
+  <div><label for="t_h">시급(원)</label><input id="t_h" type="number" inputmode="decimal" value="10320" min="0" ></div><div><label for="t_d">하루 근무(시간)</label><input id="t_d" type="number" inputmode="decimal" value="5" min="0" step="0.5"></div><div><label for="t_w">주 근무(일)</label><input id="t_w" type="number" inputmode="decimal" value="5" min="0" ></div>
+  <div><label for="t_tax">세금</label><select id="t_tax"><option value="0">공제 없음</option><option value="0.033">3.3% 공제</option><option value="0.094">4대보험 약 9.4%</option></select></div></div>
+  <div id="o_pt" style="margin-top:12px"></div><p class="note">주 15시간 이상 일하면 주휴수당이 붙어요. 한 달은 4.345주로 계산해요.</p></section>
+  <section class="card guide"><h2>알바 급여와 주휴수당 계산법</h2><p style="margin:0 0 10px;font-size:15px">주휴수당은 한 주에 15시간 이상 일하고 정해진 날을 다 채웠을 때 받는 유급 휴일 수당이에요. 계산은 주 소정근로시간을 40으로 나눈 값에 8시간 시급을 곱해요. 주 25시간이면 주 5시간 시급에 해당하는 금액이 매주 더해져요.</p><p style="margin:0 0 10px;font-size:15px">한 달을 4.345주로 계산하면 실제 월급과 가장 가까워요. 3.3% 공제는 프리랜서 형태, 4대보험은 근로계약 형태일 때 해당돼요.</p><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;font-size:15px">주 15시간이 안 되면 주휴수당이 없나요?</summary><p style="margin:6px 0 0;font-size:14px;color:var(--sub)">네, 초단시간 근로자는 주휴수당 대상이 아니에요. 대신 근무시간을 조금 늘리면 받을 수 있는지 확인해 보세요.</p></details><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;font-size:15px">최저시급보다 적게 받고 있다면요?</summary><p style="margin:6px 0 0;font-size:14px;color:var(--sub)">최저임금 미만은 위법이에요. 고용노동부 상담센터(1350)에서 상담할 수 있어요.</p></details></section>
+  <div class="ad">광고 영역<!-- <ins class="adsbygoogle" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="5555555555" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script> --></div>
+  <section class="card"><h2>이럴 때 많이 찾아요</h2><div id="pk-pt"></div><p class="note">쿠팡 파트너스 활동의 일환으로 수수료를 제공받을 수 있어요.</p></section>
+  </div>
+
+  <div class="panel" id="p-dutch"><section class="card"><h2>더치페이 · N빵</h2><div class="grid">
+  <div><label for="d_t">총 금액(원)</label><input id="d_t" type="number" inputmode="decimal" value="84000" min="0" ></div><div><label for="d_n">인원(명)</label><input id="d_n" type="number" inputmode="decimal" value="4" min="0" ></div><div><label for="d_x">내가 따로 먹은 금액(원)</label><input id="d_x" type="number" inputmode="decimal" value="0" min="0" ></div></div>
+  <div id="o_dutch" style="margin-top:12px"></div></section>
+  <section class="card guide"><h2>더치페이, 깔끔하게 N빵하는 법</h2><p style="margin:0 0 10px;font-size:15px">모임이 끝나고 정산할 때 총액을 인원수로 나누되 100원 단위로 올림하면 송금이 편해요. 혼자 술이나 디저트를 더 먹은 사람이 있다면 그 금액은 따로 빼고 나머지를 N빵하는 게 서로 덜 서운해요.</p><p style="margin:0 0 10px;font-size:15px">결과 공유 버튼으로 금액을 단톡방에 바로 보내면 정산 문자 쓰는 수고를 덜 수 있어요.</p><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;font-size:15px">1원 단위까지 정확하게 나눠야 하나요?</summary><p style="margin:6px 0 0;font-size:14px;color:var(--sub)">보통은 100원 단위 올림이 편해요. 남는 몇백 원은 총무가 부담하거나 다음 모임에 반영하면 돼요.</p></details><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;font-size:15px">2차, 3차는 어떻게 정산하나요?</summary><p style="margin:6px 0 0;font-size:14px;color:var(--sub)">차수마다 따로 계산하고 중간에 빠진 사람은 그 차수에서 제외하는 방식이 가장 흔해요.</p></details></section>
+  <div class="ad">광고 영역<!-- <ins class="adsbygoogle" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="5555555555" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script> --></div>
+  <section class="card"><h2>이럴 때 많이 찾아요</h2><div id="pk-dutch"></div><p class="note">쿠팡 파트너스 활동의 일환으로 수수료를 제공받을 수 있어요.</p></section>
+  </div>
+
+  <div class="panel" id="p-loan"><section class="card"><h2>대출 이자 계산</h2><div class="grid">
+  <div><label for="l_p">대출 원금(만원)</label><input id="l_p" type="number" inputmode="decimal" value="5000" min="0" ></div><div><label for="l_r">연이자(%)</label><input id="l_r" type="number" inputmode="decimal" value="4.0" min="0" step="0.1"></div><div><label for="l_y">기간(년)</label><input id="l_y" type="number" inputmode="decimal" value="2" min="0" ></div>
+  <div><label for="l_k">상환 방식</label><select id="l_k"><option value="e">원리금균등</option><option value="p">원금균등</option><option value="b">만기일시</option></select></div></div>
+  <div id="o_loan" style="margin-top:12px"></div></section>
+  <section class="card guide"><h2>대출 상환 방식, 뭐가 다를까요?</h2><p style="margin:0 0 10px;font-size:15px">원리금균등은 매달 같은 금액을 내서 계획 세우기가 쉽고, 원금균등은 첫 달 부담이 크지만 총 이자가 가장 적어요. 만기일시는 매달 이자만 내다가 만기에 원금을 한 번에 갚는 방식이라 전세자금대출에 흔해요.</p><p style="margin:0 0 10px;font-size:15px">같은 금리라도 기간이 길수록 총 이자가 크게 늘어요. 여윳돈이 생기면 중도상환 수수료 조건을 확인하고 일부 갚는 것도 방법이에요.</p><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;font-size:15px">금리가 1%p 오르면 얼마나 차이 나나요?</summary><p style="margin:6px 0 0;font-size:14px;color:var(--sub)">원금 5,000만원 기준으로 연 이자가 약 50만원 늘어나요. 숫자를 바꿔서 바로 비교해 보세요.</p></details><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;font-size:15px">이 계산은 실제 대출과 같나요?</summary><p style="margin:6px 0 0;font-size:14px;color:var(--sub)">금리 변동, 수수료, 우대금리는 반영하지 않은 참고용이에요. 정확한 금액은 금융기관에서 확인하세요.</p></details></section>
+  <div class="ad">광고 영역<!-- <ins class="adsbygoogle" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="5555555555" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script> --></div>
+  <section class="card"><h2>이럴 때 많이 찾아요</h2><div id="pk-loan"></div><p class="note">쿠팡 파트너스 활동의 일환으로 수수료를 제공받을 수 있어요.</p></section>
+  </div>
+
+  <section class="card"><h2>결과 공유하기</h2>
+  <div class="share">
+    <button class="k" id="sh-kakao">카카오톡</button><button class="i" id="sh-img">인스타·이미지</button><button id="sh-native">공유하기</button>
+    <button id="sh-x">X(트위터)</button><button id="sh-fb">페이스북</button><button id="sh-copy">링크 복사</button>
+  </div><p class="note">인스타그램은 웹에서 직접 업로드가 막혀 있어서, 결과 이미지를 만들어 공유 시트나 저장으로 넘겨요.</p></section>
+  <div id="toast" role="status"></div>
+
+  <!-- 광고 슬롯 3: 하단 -->
+  <div class="ad" id="ad3">
+    광고 영역
+    <!-- <ins class="adsbygoogle" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="3333333333" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script> -->
+  </div>
+
+  <footer>
+    이 페이지의 일부 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 구매 가격에는 영향이 없어요. 계산 결과는 참고용이며 실제 계약 조건에 따라 달라질 수 있습니다.
+  </footer>
+</div>
+
+<div class="bar"><div><span>예상 초기 필요 자금</span><strong id="barTotal"></strong></div></div>
+
+<script>
+/* ② 쿠팡 파트너스 링크: 아래 link 값을 파트너스 대시보드에서 만든 단축 링크로 바꾸면 돼요.
+      link를 비워두면 쿠팡 검색 결과 링크가 사용됩니다(수익 추적은 파트너스 링크일 때만 됨). */
+const ITEMS = [
+  {c:"가전", n:"미니 냉장고", p:35, d:"원룸 기준 100~150L", q:"원룸 냉장고 소형"},
+  {c:"가전", n:"세탁기", p:45, d:"옵션에 없으면 필수 (중고도 많아요)", q:"소형 세탁기 원룸"},
+  {c:"가전", n:"전자레인지", p:10, d:"", q:"전자레인지 소형"},
+  {c:"가전", n:"밥솥", p:10, d:"2~3인용", q:"전기밥솥 3인용"},
+  {c:"가전", n:"청소기 (무선)", p:20, d:"", q:"무선청소기 가성비"},
+  {c:"가전", n:"에어프라이어", p:8, d:"자취 요리 필수템", q:"에어프라이어 4L"},
+  {c:"가전", n:"전기포트", p:3, d:"", q:"전기포트 1L"},
+  {c:"가전", n:"인덕션", p:15, d:"가스 없는 원룸 필수", q:"1구 인덕션"},
+  {c:"가전", n:"공기청정기", p:15, d:"", q:"소형 공기청정기"},
+  {c:"가전", n:"가습기", p:5, d:"겨울철 필수", q:"가습기 대용량"},
+  {c:"가구·침구", n:"침대 + 매트리스", p:40, d:"슈퍼싱글 기준", q:"슈퍼싱글 침대 프레임 매트리스"},
+  {c:"가구·침구", n:"책상 · 의자", p:15, d:"재택·공부용", q:"1인 책상 의자 세트"},
+  {c:"가구·침구", n:"빨래건조대", p:3, d:"", q:"접이식 빨래건조대"},
+  {c:"가구·침구", n:"전기장판", p:5, d:"겨울 난방비 절약", q:"전기장판 싱글"},
+  {c:"가구·침구", n:"이불 세트", p:8, d:"", q:"침구 세트 싱글"},
+  {c:"가구·침구", n:"커튼 / 암막", p:5, d:"", q:"암막커튼 원룸"},
+  {c:"가구·침구", n:"수납장 · 행거", p:10, d:"", q:"행거 옷장 수납"},
+  {c:"주방", n:"냄비·프라이팬 세트", p:6, d:"", q:"냄비 프라이팬 세트 자취"},
+  {c:"주방", n:"식기·수저 세트", p:4, d:"", q:"1인 식기 세트"},
+  {c:"주방", n:"정수 필터 · 브리타", p:3, d:"", q:"브리타 정수기"},
+  {c:"주방", n:"도마 · 칼 세트", p:3, d:"", q:"도마 칼 세트 자취"},
+  {c:"생활", n:"수건 · 욕실용품", p:4, d:"", q:"수건 세트 욕실용품"},
+  {c:"생활", n:"청소도구 · 세제", p:3, d:"", q:"자취 청소용품 세트"},
+  {c:"생활", n:"도어락 · 보안용품", p:5, d:"안심 필수", q:"원룸 방범 도어락 보조키"},
+  {c:"생활", n:"제습기 · 서큘레이터", p:12, d:"", q:"서큘레이터 제습기"},
+  {c:"생활", n:"멀티탭 · 연장선", p:2, d:"", q:"멀티탭 과부하 차단"},
+  {c:"생활", n:"쓰레기통 · 분리수거함", p:3, d:"", q:"분리수거함 원룸"},
+  {c:"생활", n:"욕실 슬리퍼 · 발매트", p:2, d:"", q:"욕실 슬리퍼 발매트"},
+  {c:"생활", n:"상비약 · 구급함", p:3, d:"", q:"가정용 구급함"},
+];
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString("ko-KR") + "만원";
+const checked = new Set();
+
+/* 목록 렌더링 (카테고리별, 6개마다 광고 자리 삽입 가능) */
+(function render(){
+  let html = "", cat = "";
+  ITEMS.forEach((it, i) => {
+    if (it.c !== cat) { cat = it.c; if (cat==="생활") html += `<div class="ad" id="ad4">광고 영역</div>`; /* ④ 이 자리에 애드센스 슬롯(ad4)을 넣으세요 */ html += `<div class="cat">${cat}</div>`; }
+    const href = it.link || "https://www.coupang.com/np/search?q=" + encodeURIComponent(it.q);
+    html += `<div class="item">
+      <input type="checkbox" id="it${i}" data-i="${i}" aria-label="${it.n}">
+      <label for="it${i}" class="nm" style="margin:0;color:inherit"><strong>${it.n} · ${it.p}만원</strong>${it.d ? `<small>${it.d}</small>` : ""}</label>
+      <a class="buy" href="${href}" target="_blank" rel="sponsored noopener">최저가 보기</a>
+    </div>`;
+  });
+  $("list").innerHTML = html;
+  $("list").addEventListener("change", e => {
+    const i = e.target.dataset.i;
+    if (i === undefined) return;
+    e.target.checked ? checked.add(+i) : checked.delete(+i);
+    calc();
+  });
+})();
+
+/* 중개보수 법정 상한 요율 추정 (주택 매매·임대차 기준 단순화) */
+function brokerFee(dep, rent, isJeonse){
+  let base = isJeonse ? dep : dep + rent * 100;
+  if (!isJeonse && base < 5000) base = dep + rent * 70;
+  let rate, cap = Infinity;
+  if (base < 5000) { rate = 0.005; cap = 20; }
+  else if (base < 10000) { rate = 0.004; cap = 30; }
+  else if (base < 60000) rate = 0.003;
+  else if (base < 120000) rate = 0.004;
+  else rate = 0.005;
+  return Math.min(base * rate, cap);
+}
+
+function calc(){
+  const num = id => Math.max(0, parseFloat($(id).value) || 0);
+  const jeonse = $("type").value === "jeonse";
+  $("rentBox").style.display = jeonse ? "none" : "";
+  const dep = num("dep"), rent = jeonse ? 0 : num("rent"), mgmt = num("mgmt"),
+        move = num("move"), loan = Math.min(num("loan"), dep), rate = num("rate");
+  const fee = brokerFee(dep, rent, jeonse);
+  let items = 0; checked.forEach(i => items += ITEMS[i].p);
+  const total = dep + fee + move + items;
+  const interest = loan * rate / 100 / 12;
+  $("rDep").textContent = fmt(dep);
+  $("rFee").textContent = fmt(fee);
+  $("rMove").textContent = fmt(move);
+  $("rItems").textContent = fmt(items);
+  $("rCash").textContent = fmt(total - loan);
+  $("rMonthly").textContent = fmt(rent + mgmt + interest + 10);
+  $("barTotal").textContent = fmt(total - loan);
+}
+["type","dep","rent","mgmt","move","loan","rate"].forEach(id => $(id).addEventListener("input", calc));
+calc();
+
+/* ===== 추가 계산기 + 공유 ===== */
+const KAKAO_KEY=""; /* ③ 카카오 JavaScript 키를 넣으면 카톡 공유가 활성화돼요 (미입력 시 기본 공유창 사용) */
+const SUM={};let TAB="jachwi";document.querySelector(".bar").style.display=TAB==="jachwi"?"":"none";
+const v=id=>Math.max(0,parseFloat($(id).value)||0);
+const won=n=>Math.round(n).toLocaleString("ko-KR")+"원";
+function out(id,title,main,rows){
+  $("o_"+id).innerHTML=`<div class="big">${main}</div>`+rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
+  SUM[id]={title,main,rows};
+}
+function sal(){
+  const m=v("s_m")*1e4, base=Math.max(0,m-v("s_f")*1e4);
+  const pen=Math.min(base,6370000)*.0475, hl=base*.03595, care=hl*.1314, emp=base*.009;
+  const ins=pen+hl+care+emp, y=m*12;
+  let ded=y<=5e6?y*.7:y<=15e6?3.5e6+(y-5e6)*.4:y<=45e6?7.5e6+(y-15e6)*.15:y<=1e8?12e6+(y-45e6)*.05:14.75e6+(y-1e8)*.02;
+  const tb=Math.max(0,y-ded-1.5e6-ins*12);
+  let t=tb<=14e6?tb*.06:tb<=50e6?tb*.15-1.26e6:tb<=88e6?tb*.24-5.76e6:tb<=150e6?tb*.35-15.44e6:tb*.38-19.94e6;
+  let cr=t<=1.3e6?t*.55:715000+(t-1.3e6)*.3;
+  const lim=y<=33e6?74e4:y<=70e6?Math.max(74e4-(y-33e6)*.008,66e4):Math.max(66e4-(y-70e6)*.5,50e4);
+  t=Math.max(0,t-Math.min(cr,lim));const tax=t/12, loc=tax*.1;
+  const net=m-ins-tax-loc;
+  out("sal","월급 실수령액",won(net),[["세전 월급",won(m)],["국민연금",won(pen)],["건강보험+장기요양",won(hl+care)],["고용보험",won(emp)],["소득세+지방세",won(tax+loc)],["연 환산 실수령",won(net*12)]]);
+}
+function pt(){
+  const h=v("t_h"),wk=v("t_d")*v("t_w"),juhyu=wk>=15?Math.min(wk,40)/40*8*h:0;
+  const mon=(wk*h+juhyu)*4.345, af=mon*(1-parseFloat($("t_tax").value));
+  out("pt","알바 월급",won(af),[["주 근무시간",wk+"시간"],["주급(주휴 제외)",won(wk*h)],["주휴수당(주)",won(juhyu)],["세전 월급",won(mon)],["최저시급 대비",h>=10320?"충족":"미달 (2026년 10,320원)"]]);
+}
+function dutch(){
+  const n=Math.max(1,v("d_n")),x=v("d_x"),per=Math.ceil((v("d_t")-x)/n/100)*100;
+  out("dutch","더치페이",won(per)+" / 1인",[["총 금액",won(v("d_t"))],["인원",n+"명"],["내 추가 금액 포함 내 몫",won(per+x)]]);
+}
+function loan(){
+  const P=v("l_p")*1e4,r=v("l_r")/100/12,n=Math.max(1,Math.round(v("l_y")*12)),k=$("l_k").value;
+  let first,total;
+  if(k==="b"){first=P*r;total=first*n}
+  else if(k==="p"){first=P/n+P*r;total=P*r*(n+1)/2}
+  else{first=r?P*r/(1-Math.pow(1+r,-n)):P/n;total=first*n-P}
+  out("loan","대출 이자",won(first)+" / 월",[["첫 달 상환액",won(first)],["총 이자",won(total)],["총 상환액",won(P+total)]]);
+}
+const FN={sal,pt,dutch,loan};
+Object.keys(FN).forEach(k=>{const el=$("p-"+k);el.addEventListener("input",FN[k]);FN[k]()});
+$("tabs").addEventListener("click",e=>{
+  const t=e.target.dataset.t;if(!t)return;TAB=t;
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+t));
+  document.querySelector(".bar").style.display=t==="jachwi"?"":"none";
+});
+
+/* 공유 */
+function getSum(){
+  if(TAB==="jachwi")return{title:"자취 시작 비용",main:$("rCash").textContent,rows:[["보증금",$("rDep").textContent],["중개수수료",$("rFee").textContent],["이사비",$("rMove").textContent],["월 고정비",$("rMonthly").textContent]]};
+  return SUM[TAB];
+}
+const shareText=()=>{const s=getSum();return `${s.title}: ${s.main}\n`+s.rows.map(r=>`${r[0]} ${r[1]}`).join("\n")+"\n나도 계산해보기 👇"};
+const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)};
+const URLNOW=()=>location.href.split("#")[0];
+async function native(){
+  const d={title:getSum().title,text:shareText(),url:URLNOW()};
+  if(navigator.share){try{await navigator.share(d)}catch(e){}}else copy();
+}
+async function copy(){
+  try{await navigator.clipboard.writeText(URLNOW());toast("링크를 복사했어요")}catch(e){prompt("링크를 복사하세요",URLNOW())}
+}
+function makeImg(){
+  return new Promise(res=>{
+    const s=getSum(),c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d");
+    g.fillStyle="#16233A";g.fillRect(0,0,1080,1350);
+    g.fillStyle="#FFC93C";g.fillRect(80,120,160,16);
+    g.fillStyle="#fff";g.font="700 56px 'Noto Sans KR',sans-serif";g.fillText(s.title,80,230);
+    g.fillStyle="#FFC93C";g.font="900 96px 'Noto Sans KR',sans-serif";g.fillText(s.main,80,380,920);
+    g.font="500 44px 'Noto Sans KR',sans-serif";let y=520;
+    s.rows.forEach(r=>{g.fillStyle="#9FB0CC";g.fillText(r[0],80,y);g.fillStyle="#fff";g.textAlign="right";g.fillText(r[1],1000,y,520);g.textAlign="left";y+=90});
+    g.fillStyle="#9FB0CC";g.font="500 36px 'Noto Sans KR',sans-serif";g.fillText(location.host||"내 계산기",80,1250);
+    c.toBlob(res,"image/png");
+  });
+}
+async function shareImg(){
+  const b=await makeImg(),f=new File([b],"result.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:shareText()});return}catch(e){return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="result.png";a.click();toast("이미지를 저장했어요. 인스타에 올려보세요!");
+}
+$("sh-native").onclick=native;$("sh-copy").onclick=copy;$("sh-img").onclick=shareImg;
+$("sh-x").onclick=()=>window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(shareText())+"&url="+encodeURIComponent(URLNOW()),"_blank","noopener");
+$("sh-fb").onclick=()=>window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(URLNOW()),"_blank","noopener");
+$("sh-kakao").onclick=()=>{
+  if(KAKAO_KEY&&window.Kakao){if(!Kakao.isInitialized())Kakao.init(KAKAO_KEY);
+    Kakao.Share.sendDefault({objectType:"text",text:shareText(),link:{mobileWebUrl:URLNOW(),webUrl:URLNOW()}})}
+  else native();
+};
+
+/* ===== 탭별 쿠팡 추천 ===== */
+const PICKS={
+ sal:[["가계부 · 플래너","월급 관리 시작하기","가계부 다이어리"],["사회초년생 재테크 책","첫 월급 굴리는 법","사회초년생 재테크 책"],["부모님 첫 월급 선물","홍삼·건강식품","부모님 선물 홍삼"],["지폐 저금통 · 비상금 금고","","저금통 비상금"]],
+ pt:[["서비스직 편한 신발","오래 서 있어도 편해요","서비스직 편한 신발"],["보조배터리 10000mAh","","보조배터리 10000mAh"],["보냉 텀블러","","텀블러 보냉"],["핸드크림 세트","손 건조 걱정될 때","핸드크림 세트"]],
+ dutch:[["모임 보드게임","","보드게임 모임"],["술게임 도구","","술게임 세트"],["인스탁스 필름 카메라","모임 사진 남기기","인스탁스 미니"],["휴대용 스피커","","블루투스 스피커 휴대용"]],
+ loan:[["계약서 · 서류 보관함","","문서 보관함 파일"],["전세 사기 예방 도서","","전세 사기 예방 책"],["가계부 · 재무 플래너","","가계부 다이어리"],["도어락 · 방범용품","","원룸 방범 도어락"]]
+};
+Object.keys(PICKS).forEach(k=>{
+  const el=$("pk-"+k);if(!el)return;
+  el.innerHTML=PICKS[k].map(x=>`<div class="item"><div class="nm"><strong>${x[0]}</strong>${x[1]?`<small>${x[1]}</small>`:""}</div><a class="buy" href="https://www.coupang.com/np/search?q=${encodeURIComponent(x[2])}" target="_blank" rel="sponsored noopener">최저가 보기</a></div>`).join("");
+});
+</script>
+</body>
+</html>
